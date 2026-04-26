@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki SRIKANDI | Naskah Keluar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fc;
+            color: #1e2a3e;
+            line-height: 1.5;
+        }
+
+        /* Header & Navbar */
+        .header {
+            background: linear-gradient(135deg, #0b2b3b 0%, #1a4a6f 100%);
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .logo p {
+            font-size: 0.75rem;
+            opacity: 0.85;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        .nav-btn i {
+            margin-right: 6px;
+        }
+        .nav-btn:hover, .nav-btn.active {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+        }
+
+        /* Main container */
+        .main-container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Card Styling */
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: 0.2s;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            border-left: 6px solid #1e6f5c;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            color: #0f2c3b;
+        }
+
+        .alert-box {
+            background: #fff9e3;
+            border-left: 5px solid #f4b942;
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background: #e6f2f5;
+            font-weight: 600;
+        }
+        .badge {
+            background: #1e6f5c;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            display: inline-block;
+        }
+        .faq-question {
+            font-weight: 700;
+            margin-top: 1rem;
+            color: #1a4a6f;
+        }
+        .btn-submit {
+            background: #1e6f5c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+        }
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            background: #e4edf2;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+        }
+        @media (max-width: 700px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .card {
+                padding: 1.2rem;
+            }
+        }
+        .hidden {
+            display: none;
+        }
+        .forum-card {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 1rem;
+            margin-top: 1rem;
+            border: 1px solid #e2e8f0;
+        }
+        hr {
+            margin: 1rem 0;
+        }
+        .wiki-grid {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        .wiki-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 1rem;
+            flex: 1 1 250px;
+            border: 1px solid #cbd5e1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-container">
+        <div class="logo">
+            <h1><i class="fas fa-book-open"></i> Wiki SRIKANDI</h1>
+            <p>Naskah Keluar • Biro Kepegawaian</p>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <button class="nav-btn active" data-page="beranda"><i class="fas fa-home"></i> Beranda</button>
+            <button class="nav-btn" data-page="sop"><i class="fas fa-clipboard-list"></i> SOP</button>
+            <button class="nav-btn" data-page="alur"><i class="fas fa-user-friends"></i> Alur Peran</button>
+            <button class="nav-btn" data-page="panduan"><i class="fas fa-shield-alt"></i> Perhatian</button>
+            <button class="nav-btn" data-page="faq"><i class="fas fa-question-circle"></i> FAQ</button>
+            <button class="nav-btn" data-page="forum"><i class="fas fa-comments"></i> Forum Laporan</button>
+            <button class="nav-btn" data-page="evaluasi"><i class="fas fa-chart-line"></i> Evaluasi</button>
+        </div>
+    </div>
+</div>
+
+<div class="main-container" id="mainContent">
+    <!-- BERANDA -->
+    <div id="beranda" class="page-content">
+        <div class="card">
+            <div class="page-title"><i class="fas fa-home"></i> Wiki Naskah Keluar SRIKANDI</div>
+            <p style="font-size: 1.1rem; margin-bottom: 1rem;">📌 <strong>Self-Service First</strong> — Sebelum hubungi helpdesk, cari solusi di sini dulu.</p>
+            <div class="alert-box">
+                <i class="fas fa-info-circle"></i> Wiki ini merupakan implementasi Knowledge Management berdasarkan Perka ANRI No 14 Tahun 2021 dan hasil identifikasi kendala teknis di lapangan.
+            </div>
+            <div class="wiki-grid">
+                <div class="wiki-card"><i class="fas fa-check-circle" style="color:#1e6f5c;"></i> <strong>✅ SOP lengkap</strong><br>Langkah umum buat surat sampai ambil nomor.</div>
+                <div class="wiki-card"><i class="fas fa-users"></i> <strong>👥 Alur peran</strong><br>Konseptor, Verifikator, Penandatangan.</div>
+                <div class="wiki-card"><i class="fas fa-exclamation-triangle"></i> <strong>⚠️ Cegah hilang/rangkap</strong><br>Tips migrasi dan backup data.</div>
+                <div class="wiki-card"><i class="fas fa-life-ring"></i> <strong>🛠️ FAQ & Troubleshooting</strong><br>Error TTE, server down, naskah tidak terekam.</div>
+            </div>
+            <hr>
+            <p><i class="fas fa-bullhorn"></i> <strong>Update terbaru:</strong> Wiki bulan April 2026 — artikel tentang migrasi Srikandi V.2 → V.3 dan panduan backup sebelum migrasi sudah tersedia di halaman <strong>Perhatian</strong>.</p>
+        </div>
+    </div>
+
+    <!-- SOP -->
+    <div id="sop" class="page-content hidden">
+        <div class="card">
+            <div class="page-title"><i class="fas fa-clipboard-list"></i> SOP Naskah Keluar (Langkah Umum)</div>
+            <p><strong>📋 Langkah-langkah dari buat surat hingga ambil nomor:</strong></p>
+            <ol style="margin: 1rem 0 1rem 1.5rem; line-height: 1.8;">
+                <li>Login ke aplikasi <strong>SRIKANDI</strong></li>
+                <li>Pilih menu <strong>NASKAH KELUAR</strong></li>
+                <li>Klik <strong>BUAT NASKAH BARU</strong></li>
+                <li>Unduh template (atau gunakan <strong>text editor V.3</strong> langsung di sistem)</li>
+                <li>Tulis/edit isi naskah, pastikan final</li>
+                <li>Upload file final (jika menggunakan template)</li>
+                <li>Klik <strong>AMBIL NOMOR</strong> — <span class="badge">jangan double click</span></li>
+                <li>Naskah siap dikirim ke Konseptor / langsung ke verifikator sesuai alur</li>
+            </ol>
+            <div class="alert-box">
+                <i class="fas fa-lightbulb"></i> <strong>Hal penting:</strong> Jika terjadi error TTE, reload halaman, cek koneksi, lalu logout/login ulang. Pastikan sertifikat elektronik aktif.
+            </div>
+        </div>
+    </div>
+
+    <!-- ALUR PERAN -->
+    <div id="alur" class="page-content hidden">
+        <div class="card">
+            <div class="page-title"><i class="fas fa-user-friends"></i> Alur Peran & Tanggung Jawab</div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr><th>Peran</th><th>Tugas</th><th>Catatan Khusus</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Pembuat Naskah</td><td>Buat, upload, ambil nomor</td><td>Wajib cek template sebelum ambil nomor</td></tr>
+                        <tr><td>Konseptor</td><td>Edit revisi naskah, kirim ke verifikator</td><td>Gunakan text editor V.3 tanpa unduh ulang</td></tr>
+                        <tr><td>Verifikator</td><td>Periksa kebenaran dan kelengkapan</td><td>Bisa lebih dari satu akun, pastikan klik "teruskan"</td></tr>
+                        <tr><td>Penandatangan</td><td>Memberi TTE bersertifikat</td><td>Hanya satu orang, jika error TTE cek sertifikat</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="alert-box">
+                <i class="fas fa-sync-alt"></i> <strong>Akun verifikator ganda/berulang?</strong> Laporkan ke admin Srikandi via formulir di halaman Forum.
+            </div>
+        </div>
+    </div>
+
+    <!-- PANDUAN (Hal yang perlu diperhatikan) -->
+    <div id="panduan" class="page-content hidden">
+        <div class="card">
+            <div class="page-title"><i class="fas fa-shield-alt"></i> Agar Surat Tidak Hilang atau Rangkap</div>
+            <div class="alert-box" style="background:#e6f7f0; border-left-color:#1e6f5c;">
+                <strong>📌 Naskah hilang saat migrasi V.2 → V.3</strong><br>
+                ✔ Backup data sebelum migrasi (koordinasi dengan Tim Admin Srikandi & ANRI)<br>
+                ✔ Jangan hapus arsip lama sebelum migrasi selesai.
+            </div>
+            <div class="alert-box">
+                <strong>📌 Naskah Rangkap / Duplikat</strong><br>
+                ✔ Cek histori naskah → gunakan fitur "Batal Kirim" jika salah sasaran<br>
+                ✔ Hapus disposisi via log disposisi.
+            </div>
+            <div class="alert-box">
+                <strong>📌 Naskah Tidak Ter-record</strong><br>
+                ✔ Jangan double klik "Ambil Nomor"<br>
+                ✔ Pantau menu "Histori Naskah" untuk tracking status<br>
+                ✔ Jika masih error: screenshot dan laporkan ke helpdesk.
+            </div>
+            <p><i class="fas fa-database"></i> <strong>Pencegahan Proaktif:</strong> Selalu lakukan pengecekan di log disposisi setelah mengirim naskah keluar.</p>
+        </div>
+    </div>
+
+    <!-- FAQ & KENDALA UMUM -->
+    <div id="faq" class="page-content hidden">
+        <div class="card">
+            <div class="page-title"><i class="fas fa-question-circle"></i> FAQ Ringan (Disposisi & Kendala Umum)</div>
+            <div class="faq-question">❓ Bagaimana cara lihat disposisi dari pimpinan?</div>
+            <p>✔ Buka menu <strong>NASKAH MASUK</strong> → cek kolom DISPOSISI.</p>
+
+            <div class="faq-question">❓ Cara menghapus disposisi?</div>
+            <p>✔ Buka <strong>LOG DISPOSISI</strong> → pilih hapus (hanya role dengan hak akses).</p>
+
+            <div class="faq-question">❓ TTE error terus, gimana?</div>
+            <p>✔ 1. Reload halaman &nbsp;2. Cek koneksi internet &nbsp;3. Logout/login ulang &nbsp;4. Pastikan sertifikat masih berlaku.</p>
+
+            <div class="faq-question">❓ Server PDN down, surat darurat?</div>
+            <p>✔ Proses offline (simpan draft), pantau info resmi dari admin internal & helpdesk.</p>
+
+            <div class="faq-question">❓ Naskah masuk tercetak rangkap (bug)?</div>
+            <p>✔ Diketahui pada beberapa versi. Solusi sementara: hapus duplikat via log, laporkan ke helpdesk agar dicatat solusi final.</p>
+            <div class="alert-box"><i class="fas fa-search"></i> <strong>Troubleshooting Tambahan:</strong> Jika naskah tidak muncul di dashboard, cek filter tanggal dan status konsep.</div>
+        </div>
+    </div>
+
+    <!-- FORUM LAPORAN & DISKUSI -->
+    <div id="forum" class="page-content hidden">
+        <div class="card">
+            <div class="page-title"><i class="fas fa-comments"></i> Forum Laporan & Berbagi Solusi</div>
+            <p><strong>📢 Sebelum lapor, cek FAQ terlebih dahulu.</strong><br>Gunakan form di bawah untuk melaporkan kendala baru atau berbagi solusi yang terbukti berhasil. Setiap laporan akan dimoderasi dan ditambahkan ke knowledge base.</p>
+            
+            <div id="reportFormContainer">
+                <div class="form-group">
+                    <label>Nama / Initial</label>
+                    <input type="text" id="reporterName" placeholder="Contoh: Staf TU">
+                </div>
+                <div class="form-group">
+                    <label>Jenis Kendala</label>
+                    <select id="issueType">
+                        <option value="TTE Error">TTE Error</option>
+                        <option value="Naskah tidak ter-record">Naskah tidak ter-record</option>
+                        <option value="Naskah rangkap">Naskah rangkap</option>
+                        <option value="Server down">Server down (PDN)</option>
+                        <option value="Akun ganda/verifikator">Akun ganda/verifikator</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Deskripsi kendala & solusi yang sudah dicoba</label>
+                    <textarea id="issueDesc" rows="3" placeholder="Jelaskan secara singkat..."></textarea>
+                </div>
+                <button class="btn-submit" id="submitReportBtn"><i class="fas fa-paper-plane"></i> Kirim Laporan</button>
+            </div>
+
+            <hr>
+            <p><strong>📋 Hasil diskusi terdokumentasi (laporan terbaru):</strong></p>
+            <div id="forumPostsList">
+                <div class="forum-card"><strong>20 Apr 2026</strong> — TTE error terus ✅ <em>Solusi: reload + login ulang, pastikan koneksi stabil</em> — dilaporkan Staf TU</div>
+                <div class="forum-card"><strong>22 Apr 2026</strong> — Naskah tidak terekam ✅ <em>Solusi: jangan double klik ambil nomor, cek histori naskah</em> — dilaporkan Operator</div>
+                <div class="forum-card"><strong>25 Apr 2026</strong> — Migrasi V.2 ke V.3 beberapa arsip hilang ✅ <em>Solusi: backup folder digital sebelum migrasi, koordinasi dgn ANRI</em> — Admin</div>
+            </div>
+            <p class="alert-box" style="margin-top:1rem;"><i class="fas fa-info-circle"></i> Setiap solusi yang tervalidasi akan dipromosikan ke halaman FAQ dan SOP.</p>
+        </div>
+    </div>
+
+    <!-- EVALUASI -->
+    <div id="evaluasi" class="page-content hidden">
+        <div class="card">
+            <div class="page-title"><i class="fas fa-chart-line"></i> Evaluasi Wiki & Keberlanjutan</div>
+            <p><strong>🎯 Target Wiki ini (berdasarkan Perka ANRI & rencana internal):</strong></p>
+            <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                <li>Penurunan tiket helpdesk minimal 30% untuk kendala yang sudah tersedia solusi di Wiki</li>
+                <li>Setiap artikel memiliki minimal 10 klik/bulan</li>
+                <li>Ada partisipasi aktif (komentar/laporan dari pengguna)</li>
+            </ul>
+            <div class="table-responsive">
+                <table>
+                    <tr><th>Tahap</th><th>Waktu</th><th>Kegiatan</th></tr>
+                    <tr><td>1</td><td>Minggu 1</td><td>Peluncuran Wiki dengan 10 artikel awal (SOP, troubleshooting, alur peran, panduan migrasi)</td></tr>
+                    <tr><td>2</td><td>Minggu 2</td><td>Pengukuran akses Wiki, perbandingan tiket helpdesk</td></tr>
+                    <tr><td>3</td><td>Minggu 3</td><td>Rapat evaluasi melibatkan Helpdesk, IT, Arsiparis, Pengguna</td></tr>
+                    <tr><td>4</td><td>Minggu 4</td><td>Revisi artikel, penambahan konten baru berdasarkan laporan forum</td></tr>
+                </table>
+            </div>
+            <div class="alert-box">
+                <strong>📌 Kebijakan Self-Service First:</strong> Setiap pegawai yang mengalami kendala teknis WAJIB mencari solusi di Wiki sebelum menghubungi helpdesk. Helpdesk berhak merujuk tautan Wiki.
+            </div>
+            <p><i class="fas fa-chalkboard-user"></i> <strong>Pihak yang terlibat:</strong> Pimpinan unit, Tim SPBE, Helpdesk & IT, Arsiparis, dan seluruh pengguna SRIKANDI.</p>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>Wiki SRIKANDI — Berdasarkan Perka ANRI Nomor 14 Tahun 2021 & Laporan Kelompok 5 (Manajemen Pengetahuan). <br> Self-Service First | Continuous Improvement | Knowledge Sharing</p>
+</div>
+
+<script>
+    // Navigasi antar halaman
+    const pages = ['beranda', 'sop', 'alur', 'panduan', 'faq', 'forum', 'evaluasi'];
+    const buttons = document.querySelectorAll('.nav-btn');
+    const contents = {};
+
+    pages.forEach(page => {
+        contents[page] = document.getElementById(page);
+    });
+
+    function showPage(pageId) {
+        pages.forEach(p => {
+            if (contents[p]) contents[p].classList.add('hidden');
+        });
+        if (contents[pageId]) contents[pageId].classList.remove('hidden');
+        
+        // update active class
+        buttons.forEach(btn => {
+            if (btn.getAttribute('data-page') === pageId) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+    }
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const page = btn.getAttribute('data-page');
+            if (page && contents[page]) {
+                showPage(page);
+            }
+        });
+    });
+
+    // inisialisasi tampilan beranda
+    showPage('beranda');
+
+    // SIMULASI FORM FORUM (penyimpanan lokal untuk demonstrasi)
+    const submitBtn = document.getElementById('submitReportBtn');
+    if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+            const name = document.getElementById('reporterName').value.trim();
+            const type = document.getElementById('issueType').value;
+            const desc = document.getElementById('issueDesc').value.trim();
+            
+            if (!name || !desc) {
+                alert("Harap isi nama/initial dan deskripsi kendala.");
+                return;
+            }
+            
+            const now = new Date();
+            const dateStr = `${now.getDate()} ${now.toLocaleString('id', { month: 'short' })} ${now.getFullYear()}`;
+            const newPost = document.createElement('div');
+            newPost.className = 'forum-card';
+            newPost.innerHTML = `<strong>${dateStr}</strong> — ${type} 🔄 <em>Menunggu validasi solusi. Deskripsi: ${desc.substring(0, 120)}</em> — dilaporkan ${name}`;
+            const container = document.getElementById('forumPostsList');
+            container.prepend(newPost);
+            
+            // reset form
+            document.getElementById('reporterName').value = '';
+            document.getElementById('issueDesc').value = '';
+            
+            alert("Terima kasih! Laporan akan dimoderasi & ditambahkan ke knowledge base jika solusi valid.");
+        });
+    }
+</script>
+</body>
+</html>
